@@ -8,7 +8,7 @@
 - 필요 프로그램: Java, Docker, git
 - IDE: IntelliJ IDEA Ultimate(권장) / Communitiy Edition
 
-## Clone 받아서 프로젝트 실행하기
+## 설치
 
 1. https://github.com/42-195KM/backend에서 '<> Code' 버튼을 누른 뒤, http 또는 ssh를 누르고 나온 링크를 복사합니다.  
 ![image](https://github.com/user-attachments/assets/2f4a05cf-d615-4e69-8fc7-f182f575deb1)
@@ -17,7 +17,76 @@
 
 3. 준비된 IDE로 clone된 폴더를 열어서 프로젝트를 초기화합니다.
 
-4. clone할 폴더에서 터미널을 열어 ```docker-compose up -d``` 명령어를 입력하여 docker 컨테이너를 생성합니다.
+## 환경 설정
+
+1. clone된 폴더에 ```.env``` 파일을 생성하고 다음 값을 채웁니다:  
+```bash
+EUREKA_SERVER=http://localhost:19090/eureka/
+
+GATEWAY_SERVER=19091
+
+DB_USER_URL=jdbc:postgresql://localhost:5432/users
+DB_USER_USERNAME=postgres
+DB_USER_PASSWORD=postgres
+USER_SERVER=19003
+
+DB_COMPETITION_URL=jdbc:postgresql://localhost:5432/competition
+DB_COMPETITION_USERNAME=postgres
+DB_COMPETITION_PASSWORD=postgres
+COMPETITION_SERVER=19006
+
+DB_CREW_URL=jdbc:postgresql://localhost:5432/crew
+DB_CREW_USERNAME=postgres
+DB_CREW_PASSWORD=postgres
+CREW_SERVER=19009
+
+DB_CHATBOT_URL=jdbc:postgresql://localhost:5432/chatbot
+DB_CHATBOT_USERNAME=postgres
+DB_CHATBOT_PASSWORD=postgres
+CHATBOT_SERVER=19012
+
+DB_ALERT_URL=jdbc:postgresql://localhost:5432/alert
+DB_ALERT_USERNAME=postgres
+DB_ALERT_PASSWORD=postgres
+ALERT_SERVER=19015
+
+DB_ACHIEVEMENT_URL=jdbc:postgresql://localhost:5432/achievement
+DB_ACHIEVEMENT_USERNAME=postgres
+DB_ACHIEVEMENT_PASSWORD=postgres
+ACHIEVEMENT_SERVER=19018
+
+DB_RUNNING_RECORD_URL=jdbc:postgresql://localhost:5432/runningrecord
+DB_RUNNING_RECORD_USERNAME=postgres
+DB_RUNNING_RECORD_PASSWORD=postgres
+RUNNING_RECORD_SERVER=19021
+
+DB_USER_RECAP_URL=jdbc:postgresql://localhost:5432/userrecap
+DB_USER_RECAP_USERNAME=postgres
+DB_USER_RECAP_PASSWORD=postgres
+USER_RECAP_SERVER=19024
+
+DB_AUTH_URL=jdbc:postgresql://localhost:5432/auth
+DB_AUTH_USERNAME=postgres
+DB_AUTH_PASSWORD=postgres
+AUTH_SERVER=19027
+
+DB_REDIS_HOST=localhost
+DB_REDIS_PORT=6379
+DB_REDIS_USERNAME=default
+DB_REDIS_PASSWORD=systempass
+
+KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+
+ACTIVE_VAL=local
+
+JWT_ACCESS_EXPIRATION=600000
+JWT_REFRESH_EXPIRATION=604800000
+JWT_SECRET_KEY=UklSRRP0Gcz5jM+dcZdE9ga9boQrkjodNOQg3UjNVTA=
+
+ZIPKIN_ENDPOINT=http://localhost:9411/api/v2/spans
+```
+
+2. clone할 폴더에서 터미널이나 cmd창을 열어 ```docker-compose up -d``` 명령어를 입력하여 docker 컨테이너를 생성합니다.
 
 ## 서비스 포트
 
